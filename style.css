@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Sigmar&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --mostrando: silver;
+  --esperando: gray;
+  --flotando: black;
+}
+
+body{
+  background: royalblue;
+  color: #000;
+  font-family: Verdana, sans-serif;
+}
+
+#bloque {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: min(calc(90% - 2rem), 500px);
+    height:auto;
+    padding: 3rem;
+    margin: auto;
+    background: white;
+    border-radius: .5rem;
+    z-index: 9999;
+}
+
+h1 {
+  font-family:"Sigmar";
+  font-size: 48px;
+  color: tomato;
+  text-align: center;
+
+}
+
+h2 {
+  font-family:"Sigmar";
+  font-size: 32px;
+  color: Orange;
+  text-align: center;
+}
+
+p{
+  padding:0.7rem 0;
+}
+
+nav{
+  margin:1rem 0;  
+}
+
+nav a{
+  line-height: 1;
+  text-decoration: none;
+  color:floralwhite;
+  margin:0 1rem 0 0;
+  padding:0.3rem 1rem;
+  background:var(--esperando);
+  background-color: tomato;
+  border-radius: .6rem;
+  transition:all ease .75s;
+}
+
+nav a:hover{
+  color:white;
+  background:var(--flotando); 
+  background-color: orange; 
+  transition:all ease .75s;
+}
+
+nav a.active{
+  color:darkgray;
+  background:var(--mostrando);
+  background-color: lightgray;
+}
+
+nav :hover:after{
+  content: "💜";
+}
+
+#bloque img {
+  display: block;       
+  margin: 0 auto;       
+  border-radius: 50%;   
+  box-shadow: 0 0 15px rgba(0,0,0,0.3); 
+}

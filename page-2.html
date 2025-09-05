@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <title>Jasmín Castillo</title>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/2.0.4/p5.min.js" integrity="sha512-rOTpdy9fXlcLeLxPj5H4pof51FAx2lVK8Soexk8yTek9wrenwm56MKT2VddH8GCDd4a2js2i4GwezlUkbGdVQg==" crossorigin="anonymous" referrerpolicy="no-referrer"
+        ></script>
+        <link rel="stylesheet" type="text/css" href="style.css" />
+    </head>
+    <body id="cuerpo">
+        <main id="bloque">
+            <!--editar lo que sigue-->
+            <img src="imagen/avatar.jpeg" alt="Mi avatar" style="width:128px;height:128px">
+            <h1>¡Hola mundo!</h1>
+            <h2>Me llamo <a href="https://github.com/jasmcastillo-dev" target="_blank">Jass</a></h2>
+            <p>Tengo 24 años y soy estudiante de diseño gráfico UX/UI. Me gusta la moda, la fotografía y disfruto de salir con mis amigos.</p>
+            <!--no sigas editando desde acá-->
+            <p>Esta es mi primera prueba de <a href="https://github.com/profesorfaco/opr" target="_blank">Introducción al Desarrollo Web desde el Diseño</a>, un Optativo de Profundización de la <a href="https://diseno.uc.cl/" target="_blank">Escuela de Diseño UC</a>.</p>
+            <p>Aquí puedes echarle un vistazo a las páginas que preparé usando <code>HTML</code>, <code>CSS</code> y <code>p5.js</code>, una bibliteca de <code>JavaScript</code>:</p>
+            <nav>
+                <a href="index.html">Portada</a> 
+                <a href="page-1.html">Primera interior</a> 
+                <a href="page-2.html" class="active">Segunda interior</a>
+            </nav>
+            <p>En la segunda página interior puedes ver cómo adapto <a href="https://p5js.org/examples/animation-and-variables-animation-with-events/" target="_blank">un ejemplo</a> de p5.js a página completa. El ejemplo se llama Animation with Events</p>
+        </main>
+        <script>
+        var canvas;
+        var x = 25;
+
+        function setup() {
+          canvas = createCanvas(windowWidth, windowHeight);
+          canvas.parent("cuerpo");
+          canvas.position(0,0);
+          canvas.style('z-index','-1');
+          colorMode(HSB);
+          textSize(20);
+          noLoop();
+        }
+
+        function draw() {
+            background(0);
+            fill(x / 3, 90, 90);
+            circle(x, height / 2, 50);
+
+            x += 5;
+
+             if (x > width + 25) {
+              x = -25;
+            }
+        }
+
+        function mousePressed() {
+            if (isLooping()) {
+            noLoop();
+            } 
+            else {
+            loop();
+            } 
+        }
+
+        function keyPressed() {
+            redraw();
+            }            
+
+        function windowResized() {
+          resizeCanvas(windowWidth, windowHeight);
+        }
+        </script>
+    </body>
+</html>
